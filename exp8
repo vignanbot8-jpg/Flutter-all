@@ -1,0 +1,138 @@
+EXPERIMENT – 8
+8(a) Add animations to UI elements using Flutter's animation framework
+Description:
+
+Animations make applications interactive and attractive. Flutter provides AnimatedContainer, AnimatedOpacity and other animation widgets to create smooth transitions.
+
+Program:
+import 'package:flutter/material.dart';
+
+void main() => runApp(MyApp());
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(home: AnimationPage());
+  }
+}
+
+class AnimationPage extends StatefulWidget {
+  @override
+  State<AnimationPage> createState() => _AnimationPageState();
+}
+
+class _AnimationPageState extends State<AnimationPage> {
+  bool big = false;
+  bool visible = true;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Animation Demo')),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            AnimatedContainer(
+              duration: Duration(seconds: 1),
+              width: big ? 200 : 100,
+              height: big ? 200 : 100,
+              color: big ? Colors.blue : Colors.red,
+            ),
+            SizedBox(height: 20),
+            ElevatedButton(
+              onPressed: () => setState(() => big = !big),
+              child: Text('Animate'),
+            ),
+            AnimatedOpacity(
+              opacity: visible ? 1 : 0,
+              duration: Duration(seconds: 1),
+              child: Text('Hello Flutter!', style: TextStyle(fontSize: 22)),
+            ),
+            ElevatedButton(
+              onPressed: () => setState(() => visible = !visible),
+              child: Text('Toggle Text'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+
+Result: Successfully added animations using AnimatedContainer and AnimatedOpacity.
+8(b) Experiment with different types of animations (Fade, Slide, etc.)
+Description:
+
+Flutter supports different animations such as:
+- Fade: Changes widget opacity.
+- Slide: Moves widgets from one position to another.
+- Scale: Changes widget size.
+- Rotation: Rotates widgets.
+Program:
+import 'package:flutter/material.dart';
+
+void main() => runApp(MyApp());
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(home: AnimationPage());
+  }
+}
+
+class AnimationPage extends StatefulWidget {
+  @override
+  State<AnimationPage> createState() => _AnimationPageState();
+}
+
+class _AnimationPageState extends State<AnimationPage> {
+  bool visible = true;
+  bool moved = false;
+  bool scaled = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Multiple Animations')),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            AnimatedOpacity(
+              duration: Duration(seconds: 1),
+              opacity: visible ? 1 : 0,
+              child: Text('Fade Animation'),
+            ),
+            SizedBox(height: 20),
+            AnimatedSlide(
+              duration: Duration(seconds: 1),
+              offset: moved ? Offset(1, 0) : Offset.zero,
+              child: Text('Slide Animation'),
+            ),
+            SizedBox(height: 20),
+            AnimatedScale(
+              duration: Duration(seconds: 1),
+              scale: scaled ? 1.5 : 1,
+              child: Icon(Icons.star, size: 50, color: Colors.orange),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                setState(() {
+                  visible = !visible;
+                  moved = !moved;
+                  scaled = !scaled;
+                });
+              },
+              child: Text('Animate'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+
+Result: Successfully implemented Fade, Slide and Scale animations.
