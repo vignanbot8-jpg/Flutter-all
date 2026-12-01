@@ -1,0 +1,250 @@
+Experiment 3
+3(a) Design a responsive UI that adapts to different screen sizes
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyResponsiveApp());
+}
+
+class MyResponsiveApp extends StatelessWidget {
+  const MyResponsiveApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Responsive UI Example',
+      theme: ThemeData(primarySwatch: Colors.blue),
+      home: const ResponsiveHomePage(),
+    );
+  }
+}
+
+class ResponsiveHomePage extends StatelessWidget {
+  const ResponsiveHomePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    double screenWidth = MediaQuery.of(context).size.width;
+
+    return Scaffold(
+      appBar: AppBar(title: const Text("Responsive UI Example")),
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          if (constraints.maxWidth < 600) {
+            return _buildMobileLayout();
+          } else if (constraints.maxWidth < 1024) {
+            return _buildTabletLayout();
+          } else {
+            return _buildDesktopLayout();
+          }
+        },
+      ),
+    );
+  }
+
+  Widget _buildMobileLayout() {
+    return ListView(
+      children: [
+        Container(
+          color: Colors.blue,
+          height: 150,
+          child: const Center(
+            child: Text(
+              "Mobile Header",
+              style: TextStyle(color: Colors.white, fontSize: 20),
+            ),
+          ),
+        ),
+        const ListTile(title: Text("Item 1")),
+        const ListTile(title: Text("Item 2")),
+        const ListTile(title: Text("Item 3")),
+      ],
+    );
+  }
+
+  Widget _buildTabletLayout() {
+    return Row(
+      children: [
+        Expanded(
+          flex: 2,
+          child: Container(
+            color: Colors.blue,
+            child: const Center(
+              child: Text(
+                "Tablet Menu",
+                style: TextStyle(color: Colors.white, fontSize: 20),
+              ),
+            ),
+          ),
+        ),
+        Expanded(
+          flex: 5,
+          child: ListView(
+            children: const [
+              ListTile(title: Text("Item 1")),
+              ListTile(title: Text("Item 2")),
+              ListTile(title: Text("Item 3")),
+              ListTile(title: Text("Item 4")),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildDesktopLayout() {
+    return Row(
+      children: [
+        Expanded(
+          flex: 2,
+          child: Container(
+            color: Colors.blue,
+            child: const Center(
+              child: Text(
+                "Desktop Sidebar",
+                style: TextStyle(color: Colors.white, fontSize: 20),
+              ),
+            ),
+          ),
+        ),
+        Expanded(
+          flex: 5,
+          child: GridView.count(
+            crossAxisCount: 2,
+            children: List.generate(
+              6,
+              (index) => Card(
+                margin: const EdgeInsets.all(10),
+                child: Center(child: Text("Card ${index + 1}")),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+
+3(b) Implement MediaQuery and breakpoints
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const ResponsiveApp());
+}
+
+class ResponsiveApp extends StatelessWidget {
+  const ResponsiveApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'MediaQuery Breakpoints Demo',
+      theme: ThemeData(primarySwatch: Colors.blue),
+      home: const ResponsiveHome(),
+    );
+  }
+}
+
+class ResponsiveHome extends StatelessWidget {
+  const ResponsiveHome({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    double screenWidth = MediaQuery.of(context).size.width;
+
+    const mobileBreakpoint = 600;
+    const tabletBreakpoint = 1024;
+
+    if (screenWidth < mobileBreakpoint) {
+      return _mobileLayout();
+    } else if (screenWidth < tabletBreakpoint) {
+      return _tabletLayout();
+    } else {
+      return _desktopLayout();
+    }
+  }
+
+  Widget _mobileLayout() {
+    return Scaffold(
+      appBar: AppBar(title: const Text("Mobile View")),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: List.generate(
+          5,
+          (index) => Card(
+            margin: const EdgeInsets.symmetric(vertical: 8),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Text("Mobile Item ${index + 1}"),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _tabletLayout() {
+    return Scaffold(
+      appBar: AppBar(title: const Text("Tablet View")),
+      body: Row(
+        children: [
+          Expanded(
+            flex: 2,
+            child: Container(
+              color: Colors.blue[100],
+              child: const Center(child: Text("Tablet Sidebar")),
+            ),
+          ),
+          Expanded(
+            flex: 5,
+            child: ListView(
+              padding: const EdgeInsets.all(16),
+              children: List.generate(
+                8,
+                (index) => Card(
+                  margin: const EdgeInsets.symmetric(vertical: 8),
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Text("Tablet Item ${index + 1}"),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _desktopLayout() {
+    return Scaffold(
+      appBar: AppBar(title: const Text("Desktop View")),
+      body: Row(
+        children: [
+          Expanded(
+            flex: 2,
+            child: Container(
+              color: Colors.blue[200],
+              child: const Center(child: Text("Desktop Sidebar")),
+            ),
+          ),
+          Expanded(
+            flex: 5,
+            child: GridView.count(
+              padding: const EdgeInsets.all(16),
+              crossAxisCount: 3,
+              children: List.generate(
+                9,
+                (index) => Card(
+                  margin: const EdgeInsets.all(8),
+                  child: Center(child: Text("Card ${index + 1}")),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
