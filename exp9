@@ -1,0 +1,130 @@
+EXPERIMENT – 9
+9(a) Fetch data from a REST API
+Description:
+
+REST API allows Flutter applications to communicate with external servers. The HTTP package is used to send requests and receive responses. JSON data is decoded using the dart:convert library.
+
+Add dependency in pubspec.yaml:
+dependencies:
+  http: ^1.2.0
+
+
+Program:
+import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
+import 'dart:convert';
+
+void main() => runApp(MyApp());
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(home: ApiPage());
+  }
+}
+
+class ApiPage extends StatelessWidget {
+  Future<String> fetchAdvice() async {
+    final response = await http.get(
+      Uri.parse('https://api.adviceslip.com/advice'),
+    );
+
+    if (response.statusCode == 200) {
+      final data = json.decode(response.body);
+      return data['slip']['advice'];
+    } else {
+      throw Exception('Failed to load data');
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('REST API Demo')),
+      body: Center(
+        child: FutureBuilder<String>(
+          future: fetchAdvice(),
+          builder: (context, snapshot) {
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return CircularProgressIndicator();
+            } else if (snapshot.hasError) {
+              return Text('Error: ${snapshot.error}');
+            } else if (snapshot.hasData) {
+              return Text(snapshot.data!);
+            }
+            return Text('No data found');
+          },
+        ),
+      ),
+    );
+  }
+}
+
+
+Result: Successfully fetched data from a REST API.
+9(b) Display fetched data in a meaningful way in the UI
+Description:
+
+Fetched API data can be displayed using Flutter widgets such as ListView, Card and Text. FutureBuilder handles loading, success and error states.
+
+Program:
+import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
+import 'dart:convert';
+
+void main() => runApp(MyApp());
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(home: DataPage());
+  }
+}
+
+class DataPage extends StatelessWidget {
+  Future<List> fetchData() async {
+    final response = await http.get(
+      Uri.parse('https://jsonplaceholder.typicode.com/posts'),
+    );
+
+    if (response.statusCode == 200) {
+      return json.decode(response.body);
+    }
+    throw Exception('Failed to load posts');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('API Posts')),
+      body: FutureBuilder<List>(
+        future: fetchData(),
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return Center(child: CircularProgressIndicator());
+          }
+
+          if (snapshot.hasError) {
+            return Center(child: Text('Error loading data'));
+          }
+
+          return ListView.builder(
+            itemCount: snapshot.data!.length,
+            itemBuilder: (context, index) {
+              final post = snapshot.data![index];
+              return Card(
+                child: ListTile(
+                  title: Text(post['title']),
+                  subtitle: Text(post['body']),
+                ),
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
+}
+
+
+Result: Successfully displayed REST API data using ListView and Card widgets.
