@@ -1,0 +1,221 @@
+2(a) Explore various Flutter widgets
+Text Widget
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Text Widget Example',
+      home: Scaffold(
+        appBar: AppBar(
+          title: Text('Flutter Text Widgets'),
+        ),
+        body: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Hello, Flutter!',
+                style: TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.blue,
+                ),
+              ),
+              SizedBox(height: 16),
+              Text(
+                'This is a normal text.',
+                style: TextStyle(fontSize: 18),
+              ),
+              SizedBox(height: 16),
+              Text(
+                'This text is centered.',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 18,
+                  color: Colors.green,
+                ),
+              ),
+              SizedBox(height: 16),
+              Text(
+                'This text is long and will wrap onto multiple lines if the screen is not wide enough.',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontStyle: FontStyle.italic,
+                  color: Colors.deepPurple,
+                ),
+              ),
+              SizedBox(height: 16),
+              Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(
+                      text: 'Flutter is ',
+                      style: TextStyle(fontSize: 16),
+                    ),
+                    TextSpan(
+                      text: 'awesome!',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: Colors.orange,
+                        fontSize: 18,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+
+Container Widget
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MyContainerApp());
+}
+
+class MyContainerApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Container Example',
+      home: Scaffold(
+        appBar: AppBar(
+          title: Text('Flutter Container Widget'),
+        ),
+        body: Center(
+          child: Container(
+            width: 200,
+            height: 150,
+            padding: EdgeInsets.all(16),
+            margin: EdgeInsets.all(20),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: Colors.blueAccent,
+              border: Border.all(color: Colors.white, width: 2),
+              borderRadius: BorderRadius.circular(12),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black26,
+                  blurRadius: 10,
+                  offset: Offset(4, 4),
+                ),
+              ],
+            ),
+            child: Text(
+              'Hello, Container!',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 18,
+              ),
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+
+2(b) Implement Row, Column and Stack widgets
+Row Widget
+import 'package:flutter/material.dart';
+
+void main() => runApp(MyApp());
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(title: Text("Row Layout Example")),
+        body: Row(
+          children: [
+            Icon(Icons.star, size: 50, color: Colors.orange),
+            Icon(Icons.favorite, size: 50, color: Colors.red),
+            Icon(Icons.face, size: 50, color: Colors.blue),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+
+Column Widget
+import 'package:flutter/material.dart';
+
+void main() => runApp(MyApp());
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(title: Text("Column Layout Example")),
+        body: Column(
+          children: [
+            Text("Item 1", style: TextStyle(fontSize: 24)),
+            Text("Item 2", style: TextStyle(fontSize: 24)),
+            Text("Item 3", style: TextStyle(fontSize: 24)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+
+Stack Widget
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MaterialApp(
+    home: Scaffold(
+      appBar: AppBar(
+        title: Text('GeeksforGeeks'),
+        backgroundColor: Colors.greenAccent[400],
+      ),
+      body: Center(
+        child: SizedBox(
+          width: 300,
+          height: 300,
+          child: Center(
+            child: Stack(
+              children: <Widget>[
+                Container(
+                  width: 300,
+                  height: 300,
+                  color: Colors.red,
+                ),
+                Container(
+                  width: 250,
+                  height: 250,
+                  color: Colors.black,
+                ),
+                Container(
+                  height: 200,
+                  width: 200,
+                  color: Colors.purple,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    ),
+  ));
+}
