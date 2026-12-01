@@ -1,0 +1,120 @@
+EXPERIMENT – 6
+6(a) Create custom widgets for specific UI elements
+Description:
+
+Custom widgets are reusable UI components created by developers. They reduce code duplication and improve code organization and maintainability.
+
+Program:
+import 'package:flutter/material.dart';
+
+void main() => runApp(MyApp());
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(title: Text('Profile App')),
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ProfileCard(name: 'John Doe', email: 'john@gmail.com'),
+              SizedBox(height: 20),
+              ActionButton(
+                text: 'Follow',
+                color: Colors.green,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class ProfileCard extends StatelessWidget {
+  final String name, email;
+
+  ProfileCard({required this.name, required this.email});
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: ListTile(
+        leading: CircleAvatar(child: Icon(Icons.person)),
+        title: Text(name),
+        subtitle: Text(email),
+      ),
+    );
+  }
+}
+
+class ActionButton extends StatelessWidget {
+  final String text;
+  final Color color;
+
+  ActionButton({required this.text, required this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    return ElevatedButton(
+      style: ElevatedButton.styleFrom(backgroundColor: color),
+      onPressed: () {},
+      child: Text(text),
+    );
+  }
+}
+
+
+Result: Successfully created reusable custom widgets.
+6(b) Apply styling using themes and custom styles
+Description:
+
+Themes provide a consistent design throughout the application. ThemeData defines colors, fonts and widget styles. Custom styles allow developers to customize individual widgets.
+
+Program:
+import 'package:flutter/material.dart';
+
+void main() => runApp(MyApp());
+
+class MyApp extends StatefulWidget {
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  bool isDark = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      theme: ThemeData(
+        brightness: Brightness.light,
+        primarySwatch: Colors.blue,
+      ),
+      darkTheme: ThemeData(
+        brightness: Brightness.dark,
+        primarySwatch: Colors.deepPurple,
+      ),
+      themeMode: isDark ? ThemeMode.dark : ThemeMode.light,
+      home: Scaffold(
+        appBar: AppBar(title: Text('Theme Demo')),
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text('Hello Flutter!',
+                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+              SizedBox(height: 20),
+              ElevatedButton(
+                onPressed: () => setState(() => isDark = !isDark),
+                child: Text(isDark ? 'Switch to Light' : 'Switch to Dark'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
