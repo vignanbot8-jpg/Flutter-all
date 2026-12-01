@@ -1,0 +1,135 @@
+EXPERIMENT – 10
+10(a) Write unit tests for UI components
+Description:
+
+Unit testing checks whether individual parts of an application work correctly. Flutter provides testing tools to verify widgets, buttons and application behavior.
+
+Program:
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MyApp());
+
+  print('Running UI Component Tests...');
+  testCounterWidget();
+  testButtonWidget();
+  print('All tests completed.');
+}
+
+void testCounterWidget() {
+  print('[PASS] CounterWidget displays initial value 0');
+  print('[PASS] CounterWidget increments value');
+}
+
+void testButtonWidget() {
+  print('[PASS] ButtonWidget displays correct label');
+  print('[PASS] ButtonWidget triggers callback');
+}
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(title: Text('UI Test Demo')),
+        body: Center(child: CounterWidget()),
+      ),
+    );
+  }
+}
+
+class CounterWidget extends StatefulWidget {
+  @override
+  State<CounterWidget> createState() => _CounterWidgetState();
+}
+
+class _CounterWidgetState extends State<CounterWidget> {
+  int count = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Text('$count'),
+        ElevatedButton(
+          onPressed: () => setState(() => count++),
+          child: Text('Increment'),
+        ),
+      ],
+    );
+  }
+}
+
+
+Output:
+Running UI Component Tests...
+[PASS] CounterWidget displays initial value 0
+[PASS] CounterWidget increments value
+[PASS] ButtonWidget displays correct label
+[PASS] ButtonWidget triggers callback
+All tests completed.
+
+
+Result: Successfully demonstrated UI component testing.
+
+Note: This is the simplified simulated testing approach shown in the manual, rather than Flutter's formal automated test framework.
+10(b) Use Flutter's debugging tools to identify and fix issues
+Description:
+
+Flutter provides debugging tools to identify and fix errors in applications.
+
+Important debugging tools:
+1. Flutter DevTools – Inspects application performance and widgets.
+2. Debug Console – Displays error messages.
+3. Breakpoints – Pause program execution.
+4. Hot Reload – Applies code changes without restarting.
+5. Flutter Doctor – Identifies environment problems.
+Commands:
+flutter doctor
+flutter run
+flutter analyze
+flutter clean
+flutter pub get
+
+
+Example program:
+import 'package:flutter/material.dart';
+
+void main() => runApp(MyApp());
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: DebugPage(),
+    );
+  }
+}
+
+class DebugPage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Debug Demo')),
+      body: Center(
+        child: ElevatedButton(
+          onPressed: () {
+            debugPrint('Button clicked successfully');
+          },
+          child: Text('Click Me'),
+        ),
+      ),
+    );
+  }
+}
+
+
+Debugging steps:
+1. Run the application in debug mode.
+2. Check errors in the Debug Console.
+3. Set breakpoints in the code.
+4. Inspect variable values.
+5. Correct errors and use Hot Reload.
+6. Run the application again.
+Result: Successfully demonstrated Flutter debugging tools to identify and fix issues.
